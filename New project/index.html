@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <h1>Snake Ops</h1>
+            <p class="subtitle">CoreUI-inspired arcade dashboard</p>
+          </div>
+        </div>
+        <div class="topbar-status">
+          <span class="status-label">Status</span>
+          <span id="status" class="status">Ready</span>
+        </div>
+      </header>
+
+      <section class="layout">
+        <section class="panel board-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Game Board</h2>
+              <p class="panel-subtitle">Run a clean line and beat the challenge.</p>
+            </div>
+            <div class="scoreboard">
+              <div class="score">
+                <span class="score-label">Score</span>
+                <span id="score" class="score-value">0</span>
+              </div>
+              <div class="score">
+                <span class="score-label">Best</span>
+                <span id="best-score" class="score-value">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="board-frame">
+            <canvas
+              id="board"
+              width="400"
+              height="400"
+              aria-label="Snake game board"
+              role="img"
+            ></canvas>
+            <div id="overlay" class="overlay">Press Start or an arrow key</div>
+            <div id="powerup-toast" class="powerup-toast" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel controls-panel">
+            <div class="panel-head small">
+              <h3>Controls</h3>
+              <span class="chip">Keyboard + Touch</span>
+            </div>
+            <div class="controls">
+              <button id="start" class="btn btn-primary" type="button">Start</button>
+              <button id="pause" class="btn btn-ghost" type="button">Pause</button>
+              <button id="restart" class="btn btn-outline" type="button">Restart</button>
+            </div>
+          </section>
+
+          <section class="panel settings-panel">
+            <div class="panel-head small">
+              <h3>Game Settings</h3>
+              <span class="chip">Core</span>
+            </div>
+            <div class="settings-grid">
+              <label class="setting">
+                <span class="setting-label">Walls</span>
+                <select id="walls-select">
+                  <option value="on">On</option>
+                  <option value="wrap">Wrap</option>
+                </select>
+              </label>
+              <label class="setting">
+                <span class="setting-label">Speed</span>
+                <select id="speed-select">
+                  <option value="slow">Slow</option>
+                  <option value="normal">Normal</option>
+                  <option value="fast">Fast</option>
+                </select>
+              </label>
+            </div>
+            <div class="powerups">
+              <span class="powerup-label">Power-ups</span>
+              <div class="powerup-list">
+                <span class="powerup-chip bonus">Bonus +3</span>
+                <span class="powerup-chip slow">Slow</span>
+                <span class="powerup-chip fast">Fast</span>
+                <span class="powerup-chip shield">Shield</span>
+                <span class="powerup-chip ghost">Ghost</span>
+                <span class="powerup-chip shrink">Shrink</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel share" aria-live="polite">
+            <div class="panel-head small">
+              <h3 class="share-title">Challenge Link</h3>
+              <span class="chip chip-accent">Invite</span>
+            </div>
+            <p id="challenge-text" class="share-text">Share your score to challenge a friend.</p>
+            <div class="share-actions">
+              <button id="share" class="btn btn-primary" type="button">Share</button>
+              <button id="copy-link" class="btn btn-outline" type="button">Copy link</button>
+            </div>
+            <div class="share-profile">
+              <label class="share-label" for="player-name">Your name (optional)</label>
+              <input
+                id="player-name"
+                type="text"
+                inputmode="text"
+                autocomplete="nickname"
+                maxlength="18"
+                placeholder="Add your name for the challenge"
+              />
+              <p class="share-hint">Shown on the link so friends know who challenged them.</p>
+            </div>
+            <p id="share-status" class="share-status" role="status"></p>
+          </section>
+
+          <section class="panel dpad" aria-label="On-screen controls">
+            <div class="panel-head small">
+              <h3>Quick Moves</h3>
+              <span class="chip">Mobile</span>
+            </div>
+            <button type="button" data-dir="up" aria-label="Move up">▲</button>
+            <div class="dpad-row">
+              <button type="button" data-dir="left" aria-label="Move left">◀</button>
+              <button type="button" data-dir="down" aria-label="Move down">▼</button>
+              <button type="button" data-dir="right" aria-label="Move right">▶</button>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <p class="help">Use Arrow keys or WASD. Space or P to pause.</p>
+    </main>
+
+    <script src="snake.js" defer></script>
+  </body>
+</html>
